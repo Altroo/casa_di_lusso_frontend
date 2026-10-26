@@ -71,7 +71,7 @@ export function PressList({
 			<main className={`${styles.page} ${styles.listPage}`}>
 				<section className={styles.listHero}>
 					<Image
-						src="/assets/casa/press/list-hero.png"
+						src="/assets/casa/press/list-hero.webp"
 						alt="Catalogue Casa di Lusso ouvert"
 						fill
 						preload
@@ -136,7 +136,7 @@ export function PressDetail({ article, settings }: { article: PressArticleDetail
 				<article>
 					<header className={styles.detailHero}>
 						<Image
-							src={article.hero_image_url || '/assets/casa/press/detail-hero.png'}
+							src={article.hero_image_url || '/assets/casa/press/detail-hero.webp'}
 							alt=""
 							fill
 							preload

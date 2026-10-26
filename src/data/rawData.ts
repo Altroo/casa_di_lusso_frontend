@@ -61,7 +61,7 @@ export const portfolioImages = [
 	{ src: '/assets/casa/partner-fragments.jpg', alt: 'Luminaires Fragments' },
 	{ src: '/assets/casa/figma/portfolio-drawer.jpg', alt: 'Détail de mobilier sur mesure' },
 	{ src: '/assets/casa/partner-bomma.jpg', alt: 'Cuisine noire contemporaine' },
-	{ src: '/assets/casa/figma/portfolio-living.png', alt: 'Aménagement de salon sur mesure' },
+	{ src: '/assets/casa/figma/portfolio-living.webp', alt: 'Aménagement de salon sur mesure' },
 ];
 
 export const projects = [

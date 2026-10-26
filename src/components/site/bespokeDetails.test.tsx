@@ -28,7 +28,7 @@ describe('Bespoke Figma details', () => {
 		expect(screen.getByRole('link', { name: 'Voir plus' })).toHaveAttribute('href', '/#contact');
 		expect(container.querySelectorAll('main section')).toHaveLength(7);
 		const heroImage = screen.getByAltText('Dressing sur mesure et chambre vus du dessus');
-		expect(heroImage).toHaveAttribute('src', '/assets/casa/services/bespoke-figma-hero.png');
+		expect(heroImage).toHaveAttribute('src', '/assets/casa/services/bespoke-figma-hero.webp');
 		expect(heroImage.style.getPropertyValue('--crop-width')).toBe('');
 	});
 });

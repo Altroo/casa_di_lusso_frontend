@@ -14,7 +14,7 @@ export const fallbackContent: SiteContent = {
 		about_title: 'À propos de Casa di Lusso',
 		about_text:
 			'Casa di Lusso est une maison d’architecture intérieure et de design basée à Tanger, où le savoir-faire italien rencontre l’élégance de l’art de vivre marocain.\n\nNous imaginons et réalisons des espaces résidentiels, commerciaux et hôteliers d’exception, en associant des marques internationales exclusives, des matériaux de haute qualité et des solutions entièrement personnalisées.\n\nDe la conception à la réalisation, Casa di Lusso accompagne chaque projet avec exigence, créativité et précision afin de créer des intérieurs raffinés, fonctionnels et intemporels.',
-		about_image_url: asset('about.png'),
+		about_image_url: asset('about.webp'),
 		services_heading: 'Des espaces pensés dans les moindres détails',
 		services_intro:
 			'Des solutions sur mesure, de la conception à la réalisation, pour créer des espaces élégants, fonctionnels et durables.',
@@ -27,7 +27,7 @@ export const fallbackContent: SiteContent = {
 		catalog_url: '',
 		video_title: 'Découvrez l’univers Casa di Lusso',
 		video_url: '',
-		video_cover_url: asset('video.png'),
+		video_cover_url: asset('video.webp'),
 		address: 'Route N1, Al Moustakbal Roundabout\n90000\nTangier, Morocco',
 		phone: '+212 123456789',
 		email: 'contact@casadilusso.ma',
@@ -108,7 +108,7 @@ export const fallbackContent: SiteContent = {
 			id: 3,
 			title: 'Living Collection',
 			image_url: '',
-			fallback_path: asset('partner-images-20.png'),
+			fallback_path: asset('partner-images-20.webp'),
 			alt_text: 'Living Collection',
 			order: 2,
 		},

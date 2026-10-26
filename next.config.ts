@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import webpImageAliases from './src/data/webpImageAliases.json';
 
 const isDevelopment = process.env.NODE_ENV === 'development';
 const backendApi = process.env.NEXT_PUBLIC_BACKEND_API ?? 'http://localhost:8008';
@@ -43,7 +44,12 @@ const nextConfig: NextConfig = {
 		qualities: [70, 75],
 		remotePatterns: [
 			{ protocol: 'https', hostname: 'api.casadilusso.ma', pathname: '/api/website/press/articles/*/images/*/' },
-			{ protocol: 'http', hostname: '148.251.138.48', port: '8008', pathname: '/api/website/press/articles/*/images/*/' },
+			{
+				protocol: 'http',
+				hostname: '148.251.138.48',
+				port: '8008',
+				pathname: '/api/website/press/articles/*/images/*/',
+			},
 			{ protocol: 'http', hostname: 'localhost', port: '8008', pathname: '/api/website/press/articles/*/images/*/' },
 			{ protocol: 'http', hostname: '127.0.0.1', port: '8008', pathname: '/api/website/press/articles/*/images/*/' },
 			{ protocol: 'https', hostname: 'api.casadilusso.ma', pathname: '/media/**' },
@@ -51,6 +57,10 @@ const nextConfig: NextConfig = {
 			{ protocol: 'http', hostname: 'localhost', port: '8008', pathname: '/media/**' },
 			{ protocol: 'http', hostname: '127.0.0.1', port: '8008', pathname: '/media/**' },
 		],
+	},
+	async rewrites() {
+		// Preserve image URLs saved in managed content and existing external links.
+		return Object.entries(webpImageAliases).map(([source, destination]) => ({ source, destination }));
 	},
 	async headers() {
 		return [

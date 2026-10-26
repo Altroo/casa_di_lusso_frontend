@@ -6,7 +6,7 @@ import type { PressArticleDetail } from '@/utils/pressApi';
 const category = { id: 1, title: 'Tendances déco', slug: 'tendances-deco' };
 const article: PressArticleDetail = {
 	id: 1, title: 'Vita Gessi Caffè', slug: 'vita-gessi-caffe', categories: [category], excerpt: 'Le design au quotidien.',
-	image_url: '/assets/casa/services/bespoke-blog1.png', image_alt: 'Robinet Gessi',
+	image_url: '/assets/casa/services/bespoke-blog1.webp', image_alt: 'Robinet Gessi',
 	published_at: '2026-09-08T10:00:00Z', updated_at: '2026-09-08T10:00:00Z', is_featured: false,
 	content_title: 'Une expérience de design', introduction: 'Une cuisine élégante.', body_html: '<p>Le contenu de l’article.</p>', hero_image_url: '',
 };

@@ -25,7 +25,7 @@ export default function CasaSite({ content }: CasaSiteProps) {
 			<section id="accueil" className={styles.hero} data-node-id="2379:7052">
 				<div className={styles.heroImage}>
 					<Image
-						src="/assets/casa/hero-showroom-main.png"
+						src="/assets/casa/hero-showroom-main.webp"
 						alt="Showroom Casa di Lusso encadré par les arbres"
 						fill
 						preload
@@ -125,7 +125,7 @@ export default function CasaSite({ content }: CasaSiteProps) {
 				<div className={styles.projectCollage} data-reveal>
 					<div className={styles.projectWide}>
 						<Image
-							src="/assets/casa/services/project-overhead.png"
+							src="/assets/casa/services/project-overhead.webp"
 							alt="Chambre et dressing sur mesure vus de dessus"
 							fill
 							sizes="(max-width: 700px) 100vw, (max-width: 1440px) 50vw, 720px"
@@ -135,7 +135,7 @@ export default function CasaSite({ content }: CasaSiteProps) {
 					</div>
 					<div className={styles.projectTall}>
 						<Image
-							src="/assets/casa/services/project-lighting.png"
+							src="/assets/casa/services/project-lighting.webp"
 							alt="Composition de luminaires dans le showroom Casa di Lusso"
 							fill
 							sizes="(max-width: 700px) 100vw, 68vw"
@@ -231,7 +231,7 @@ export default function CasaSite({ content }: CasaSiteProps) {
 			<section className={styles.video} aria-label="Présentation animée Casa di Lusso">
 				<div className={styles.videoPlayer}>
 					<picture>
-						<source media="(prefers-reduced-motion: reduce)" srcSet="/assets/casa/video.png" />
+						<source media="(prefers-reduced-motion: reduce)" srcSet="/assets/casa/video.webp" />
 						<Image
 							src="/assets/casa/promo-video-cdl.gif"
 							alt="Présentation animée Casa di Lusso"
@@ -276,7 +276,7 @@ export default function CasaSite({ content }: CasaSiteProps) {
 						) : (
 							<>
 								<Image
-									src="/assets/casa/map.png"
+									src="/assets/casa/map.webp"
 									alt="Carte indiquant la localisation de Casa di Lusso à Tanger"
 									fill
 									sizes="(max-width: 700px) 100vw, 658px"

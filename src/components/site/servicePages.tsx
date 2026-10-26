@@ -52,7 +52,7 @@ function Photo({
 	className?: string;
 }) {
 	const designWidth = name.startsWith('architecture-') ? 1920 : name.startsWith('bespoke-') ? 1728 : 1600;
-	// Figma exports already contain the final crop; never crop or recompress them a second time.
+	// Figma exports already contain the final crop; preserve it and serve the pre-encoded asset directly.
 	const isFigmaExport = serviceAssets[name].includes('/bespoke-figma-');
 	const imageCrop = isFigmaExport ? undefined : crop;
 	const imageScale = imageCrop?.[0] ?? 100;
