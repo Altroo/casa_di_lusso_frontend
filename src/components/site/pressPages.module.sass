@@ -1,97 +1,17 @@
 @use '../../styles/design-system' as ds
 
-.page
-  background: var(--paper)
-  color: var(--ink)
-  :where(h1, h2, h3, p)
-    margin: 0
-
-.listHero, .detailHero
-  position: relative
-  isolation: isolate
-  color: white
-  background: var(--ink)
-  > img
-    object-fit: cover
-    z-index: -2
-  &::after
-    content: ''
-    position: absolute
-    inset: 0
-    z-index: -1
-    background: linear-gradient(90deg, #000b, #0002)
-
-.heroCopy, .detailHeroCopy
-  @include ds.container
-  padding-block: var(--section-space)
-  h1
-    @include ds.title
-    max-width: 24ch
-  p
-    @include ds.lead
-    max-width: 52ch
-    margin-top: 1.5rem
-
-
-.heroCopy
-  min-height: clamp(28rem, 44vw, 40rem)
-  display: flex
-  flex-direction: column
-  justify-content: center
-
-.heroCopy p
-  @include ds.body
-  max-width: 54ch
-
-.detailHeroCopy
-  padding-top: clamp(2rem, 4vw, 4rem)
-  padding-bottom: calc(var(--section-space) + 3rem)
-  h1
-    hyphens: auto
-    max-width: 26ch
-
-.articleMeta
-  display: flex
-  flex-wrap: wrap
-  align-items: center
-  gap: .5rem 1.5rem
-  margin-bottom: 1.5rem
-  font-size: .875rem
-  line-height: 1.5
-  a
-    display: inline-flex
-    align-items: center
-    min-height: 2.75rem
-    text-decoration: underline
-    text-underline-offset: .3em
-  time
-    opacity: .85
-
-.categories
-  @include ds.container
-  padding-top: var(--section-space)
-
-.category
-  margin-bottom: var(--section-space)
-  h2
-    @include ds.section
-    max-width: 32ch
-    margin-bottom: 2rem
-
-.grid
-  display: grid
-  grid-template-columns: repeat(3, minmax(0, 1fr))
-  gap: 2.5rem var(--grid-gap)
+.listPage, .detailPage
+  min-width: 0
 
 .cardLink
   display: block
   h3
-    @include ds.card
+    font-size: var(--text-card)
     margin-top: 1.25rem
   p
-    @include ds.body
     margin-top: .75rem
     color: var(--muted)
+    white-space: pre-line
   &:hover h3
     text-decoration: underline
     text-underline-offset: .2em
@@ -117,57 +37,49 @@
   color: var(--muted)
   @include ds.card
 
-.brands
-  @include ds.container
-  display: grid
-  grid-template-columns: repeat(4, minmax(0, 1fr))
-  align-items: center
-  justify-items: center
-  gap: 2rem
-  padding-block: 3rem
-  border-top: 1px solid var(--line)
-  img
-    width: min(100%, 10rem)
-    height: 4rem
-    object-fit: contain
-    &:first-child
-      width: 5rem
-
-.heroShade
-  position: absolute
-  inset: 0
-  z-index: -1
-  background: #0004
+.empty
+  padding-block: 2rem var(--section-space)
+  h2
+    margin-bottom: 1rem
 
 .articlePanel
-  position: relative
   display: grid
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr)
-  align-items: start
-  gap: clamp(2rem, 4vw, 4rem)
-  margin: -3rem var(--gutter) 0
-  padding: clamp(1.5rem, 3vw, 3rem)
-  padding-bottom: var(--section-space)
-  background: var(--paper)
+  grid-template-columns: minmax(10rem, .5fr) minmax(0, 1.5fr)
+  gap: 4rem
+  padding-block: var(--section-space)
 
-.articleMedia
-  position: sticky
-  top: calc(var(--site-header-height) + 1.5rem)
+.articleSidebar
+  nav
+    display: grid
+    gap: .75rem
+    a
+      display: flex
+      align-items: center
+      min-height: 2.75rem
+      font-size: .875rem
+      &:hover
+        text-decoration: underline
+  time
+    display: block
+    margin-top: 2rem
+    color: var(--muted)
+    font-size: .75rem
 
 .articleContent
-  // Article roles are quieter than landing-page section titles.
-  --text-section: clamp(1.5rem, 1.3rem + .6vw, 1.875rem)
-  --text-card: clamp(1.125rem, 1.05rem + .3vw, 1.375rem)
-  --text-body: clamp(1rem, .95rem + .2vw, 1.125rem)
+  --text-body: clamp(1rem, .8rem + .4vw, 1.25rem)
   min-width: 0
+  max-width: 70ch
+  font-size: var(--text-body)
 
 .articleIntro
   h2
-    @include ds.section
+    font-size: inherit
+    font-weight: 600
+    font-style: italic
+    line-height: 1.7
+    letter-spacing: 0
   p
-    @include ds.lead
-    margin-top: 1.25rem
-    color: var(--ink)
+    margin-top: 1rem
     white-space: pre-line
 
 .articleBody
@@ -243,61 +155,27 @@
   text-underline-offset: .3em
   font-size: 1rem
 
-.contact
-  @include ds.container
-  padding-block: clamp(2.5rem, 5vw, 4rem)
-  display: flex
-  align-items: center
-  justify-content: space-between
-  gap: 2rem
-  background: var(--ink)
-  color: white
-  h2
-    @include ds.section
-    max-width: 28ch
-  a
-    flex-shrink: 0
-    border-color: white
-
-.empty
-  padding-block: 2rem var(--section-space)
-  h2
-    @include ds.section
-    margin-bottom: 1rem
-
-@media (max-width: 64rem)
-  .grid
-    grid-template-columns: repeat(2, minmax(0, 1fr))
-
-@media (max-width: 60rem)
+@media (max-width: 56.25rem)
   .articlePanel
-    grid-template-columns: minmax(0, 1fr)
-    margin-top: -2rem
-    padding: 1.5rem 0 var(--section-space)
     gap: 2rem
-  .articleMedia
-    position: static
-  .articleContent
-    width: 100%
-    max-width: 42rem
-    margin-inline: auto
-  .detailHeroCopy
-    padding-bottom: calc(var(--section-space) + 2rem)
-  .contact
-    align-items: flex-start
-    flex-direction: column
-
-@media (max-height: 40rem) and (min-width: 60.0625rem)
-  .articleMedia
-    position: static
 
 @media (max-width: 40rem)
-  .heroCopy
-    min-height: 0
-  .grid
-    grid-template-columns: 1fr
-  .brands
-    grid-template-columns: repeat(2, minmax(0, 1fr))
+  .articlePanel
+    grid-template-columns: minmax(0, 1fr)
+  .articleSidebar
+    display: none
 
-.listPage, .detailPage
-  min-width: 0
+.categoryLinks
+  display: flex
+  flex-wrap: wrap
+  gap: .75rem
+  padding-top: 1.5rem
+  a
+    display: flex
+    align-items: center
+    min-height: 2.75rem
+    padding: .5rem 1rem
+    border: 1px solid var(--line)
+    font-size: .75rem
+    &:hover
+      background: var(--surface)

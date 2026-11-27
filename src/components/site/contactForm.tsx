@@ -1,11 +1,12 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import type { ComponentProps } from 'react';
 import { fieldDefinitions, initialValues } from '@/data/rawData';
 import type { ContactField, ContactValues } from '@/types/componentTypes';
 import { publicWebsiteApi } from '@/utils/websiteApi';
-import styles from './site.module.sass';
+import styles from './editorial.module.sass';
 
 export default function ContactForm() {
 	const [values, setValues] = useState<ContactValues>(initialValues);
@@ -50,20 +51,23 @@ export default function ContactForm() {
 	};
 
 	return (
-		<form className={styles.contactForm} onSubmit={submit} noValidate>
+		<form aria-busy={isSubmitting} className={styles.contactForm} onSubmit={submit} noValidate>
 			{fieldDefinitions.map((field) => {
 				const errorId = `${field.name}-error`;
 				const showError = Boolean(touched[field.name] && errors[field.name]);
 				const Field = field.name === 'message' ? 'textarea' : 'input';
 				return (
 					<div className={styles.contactField} key={field.name}>
-						<label htmlFor={field.name}>{field.label}</label>
+						<label htmlFor={field.name}>
+							{field.label}
+							<span aria-hidden="true">*</span>
+						</label>
 						<Field
 							id={field.name}
 							name={field.name}
 							type={field.type}
 							autoComplete={field.autoComplete}
-							placeholder=" "
+							placeholder={field.label}
 							value={values[field.name]}
 							onChange={(event) => {
 								const nextValues = { ...values, [field.name]: event.target.value };
@@ -95,8 +99,11 @@ export default function ContactForm() {
 				autoComplete="off"
 				aria-hidden="true"
 			/>
+			<p className={styles.formCaption}>
+				* Champs obligatoires. <Link href="/confidentialite">Consulter notre politique de confidentialité.</Link>
+			</p>
 			<button type="submit" disabled={isSubmitting} className={styles.submitButton}>
-				ENVOYER LA DEMANDE
+				{isSubmitting ? 'Envoi en cours…' : 'ENVOYER LA DEMANDE'}
 				{isSubmitting && <span className={styles.loadingSpinner} aria-hidden="true" />}
 			</button>
 			{notice && (

@@ -1,90 +1,43 @@
-@use '../../styles/design-system' as ds
-
 .page
-  @include ds.container
-  padding-block: clamp(2.5rem, 5vw, 5rem)
-  min-height: calc(100svh - var(--site-header-height))
-  display: grid
-  grid-template-columns: 1fr 1.1fr
-  align-items: center
-  gap: 3rem var(--grid-gap)
-  background: var(--paper)
-  color: var(--ink)
-
-.copy
-  max-width: 32rem
+  width: min(80rem, calc(100% - 2 * var(--page-gutter)))
+  margin-inline: auto
+  padding-block: clamp(5rem, 10vw, 9rem)
+  text-align: center
   h1
-    @include ds.title
-    margin: 1rem 0 1.5rem
+    max-width: 22ch
+    margin: 0 auto 1.5rem
+    font-size: clamp(2rem, 1.4rem + 2.5vw, 3.5rem)
+    line-height: 1.15
+    letter-spacing: -.045em
+    font-weight: 600
+    text-transform: uppercase
 
 .eyebrow
-  @include ds.label
-  margin: 0
-  color: var(--muted)
+  margin: 0 0 2rem
   text-transform: uppercase
+  letter-spacing: .16em
+  font-size: .75rem
 
 .description
-  max-width: 42ch
+  max-width: 52ch
   color: var(--muted)
-  p
-    margin: 0
+  margin: auto
+  line-height: 1.7
 
 .actions
   display: flex
-  flex-wrap: wrap
+  justify-content: center
   align-items: center
-  gap: 1.5rem
+  flex-wrap: wrap
+  gap: 1rem 2rem
   margin-top: 2rem
   > a:not([class])
-    min-height: 2.75rem
+    min-height: 2.875rem
     display: inline-flex
     align-items: center
-    text-decoration: underline
-    text-underline-offset: .3em
-
-.image
-  position: relative
-  aspect-ratio: 5 / 4
-  margin: 0
-  overflow: hidden
-  img
-    object-fit: cover
-    object-position: 55% center
-  figcaption
-    position: absolute
-    inset: auto 0 0
-    padding: 2.5rem 1.5rem 1rem
-    color: white
-    background: linear-gradient(transparent, #000b)
+    gap: 2rem
+    padding: .875rem 1.5rem
+    border: 1px solid var(--ink)
     font-size: .8125rem
-
-.destinations
-  grid-column: 1 / -1
-  display: grid
-  grid-template-columns: repeat(3, minmax(0, 1fr))
-  gap: var(--grid-gap)
-  a
-    display: flex
-    align-items: center
-    justify-content: space-between
-    gap: 1rem
-    min-height: 4rem
-    border-top: 1px solid var(--line)
-    font-size: .875rem
-    span
-      transition: transform .25s ease
-    &:hover span
-      transform: translate(3px, -3px)
     &:hover
-      text-decoration: underline
-      text-underline-offset: .3em
-
-@media (max-width: 48rem)
-  .page
-    grid-template-columns: minmax(0, 1fr)
-    gap: 2.5rem
-  .image
-    aspect-ratio: 16 / 10
-  .destinations
-    grid-template-columns: minmax(0, 1fr)
-    gap: 0
+      background: var(--surface)

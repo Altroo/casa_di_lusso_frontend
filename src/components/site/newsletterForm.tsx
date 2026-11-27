@@ -1,22 +1,10 @@
 'use client';
 
+import Image from 'next/image';
 import { useState } from 'react';
 import type { ComponentProps } from 'react';
 import { publicWebsiteApi } from '@/utils/websiteApi';
-import styles from './site.module.sass';
-
-function NewsletterSendIcon() {
-	return (
-		<svg viewBox="0 0 128 128" role="presentation" focusable="false">
-			<path d="M29 50 110 20 83 98 61 64 29 50Z" />
-			<path d="m61 64 49-44" />
-			<path d="m61 64 1 31 15-18" />
-			<path d="M29 77 45 61" />
-			<path d="M28 96 50 74" />
-			<path d="M47 101 59 89" />
-		</svg>
-	);
-}
+import styles from './editorial.module.sass';
 
 export default function NewsletterForm() {
 	const [email, setEmail] = useState('');
@@ -26,10 +14,10 @@ export default function NewsletterForm() {
 		event.preventDefault();
 		setState('loading');
 		void fetch(`${publicWebsiteApi}/newsletter/`, {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-				body: JSON.stringify({ email }),
-			})
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+			body: JSON.stringify({ email }),
+		})
 			.then((response) => {
 				if (!response.ok) throw new Error('Newsletter request failed');
 				setEmail('');
@@ -53,7 +41,7 @@ export default function NewsletterForm() {
 				/>
 				<button type="submit" aria-label="S'abonner" disabled={state === 'loading'}>
 					<span className={styles.sendIcon} aria-hidden="true">
-						<NewsletterSendIcon />
+						<Image src="/assets/casa/november/dc296.svg" alt="" width={20} height={20} />
 					</span>
 				</button>
 			</div>

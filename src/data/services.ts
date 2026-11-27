@@ -21,13 +21,25 @@ export const servicePages = [
 		kind: 'bespoke',
 		description: 'Des aménagements sur mesure adaptés aux dimensions, aux usages et à l’esthétique de votre intérieur.',
 	},
+	{
+		slug: 'conseil-en-decoration',
+		title: 'Conseil en décoration',
+		kind: 'decoration',
+		description: 'Accompagnement dans le choix des matériaux, couleurs et styles.',
+	},
 ] as const;
 
 export function serviceLink(title: string) {
 	const normalized = title.toLocaleLowerCase('fr');
 	const service = servicePages.find((entry) =>
 		normalized.startsWith(
-			entry.kind === 'design' ? 'design intérieur' : entry.kind === 'architecture' ? 'architecture' : 'aménagement',
+			entry.kind === 'design'
+				? 'design intérieur'
+				: entry.kind === 'architecture'
+					? 'architecture'
+					: entry.kind === 'bespoke'
+						? 'aménagement'
+						: 'conseil en décoration',
 		),
 	);
 	return service ? `/services/${service.slug}` : undefined;

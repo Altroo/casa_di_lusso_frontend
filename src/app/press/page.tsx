@@ -4,7 +4,7 @@ import { fetchPressArticles, fetchPressCategories } from '@/utils/pressApi';
 import { fetchSiteContent } from '@/utils/websiteApi';
 
 export const metadata: Metadata = {
-	title: 'Press',
+	title: 'Blog & actualités',
 	description: 'Conseils, inspirations et actualités du design intérieur, de l’architecture et de l’aménagement haut de gamme.',
 	alternates: { canonical: '/press' },
 };

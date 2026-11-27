@@ -5,6 +5,7 @@ import { servicePages, serviceLink } from '@/data/services';
 jest.mock('@/utils/websiteApi', () => ({
 	fetchSiteContent: jest.fn(async () => ({ settings: { brand_name: 'Casa di Lusso' } })),
 }));
+jest.mock('@/utils/pressApi', () => ({ fetchPressArticles: jest.fn(async () => []) }));
 jest.mock('next/navigation', () => ({
 	notFound: () => {
 		throw new Error('NEXT_NOT_FOUND');
@@ -16,7 +17,7 @@ jest.mock('@/components/site/servicePages', () => ({
 }));
 
 describe('service pages', () => {
-	it('prebuilds only the three requested routes', () => {
+	it('prebuilds all four designed service routes', () => {
 		expect(generateStaticParams()).toEqual(servicePages.map(({ slug }) => ({ slug })));
 	});
 

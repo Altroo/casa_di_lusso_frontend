@@ -2,10 +2,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { PressArticle, PressArticleDetail, PressCategory } from '@/utils/pressApi';
 import type { SiteSettings } from '@/types/websiteTypes';
-import SiteHeader from './siteHeader';
-import SiteFooter from './siteFooter';
 import styles from './pressPages.module.sass';
-import siteStyles from './site.module.sass';
+import { Shell, PageIntro, Media, CTA, Arrow } from './editorial';
+import editorialStyles from './editorial.module.sass';
 
 const introduction =
 	'À travers notre blog, Casa Di Lusso partage ses conseils, inspirations et actualités autour du design intérieur, de l’architecture et de l’aménagement haut de gamme. Découvrez les tendances déco, les nouveautés de nos marques partenaires et nos recommandations pour créer des espaces élégants, fonctionnels et personnalisés.';
@@ -41,18 +40,24 @@ function Cover({ article, sizes = '(max-width: 700px) 100vw, 34vw' }: { article:
 	);
 }
 
-function PressBrands({ className = '' }: { className?: string }) {
+export function ArticleCards({ articles, columns = 3 }: { articles: PressArticle[]; columns?: 2 | 3 }) {
 	return (
-		<section className={`${styles.brands} ${className}`} aria-label="Marques partenaires">
-			{[
-				['/assets/casa/figma/group60.svg', 'Gessi'],
-				['/assets/casa/press/ariostea.png', 'Ariostea'],
-				['/assets/casa/figma/partner-delta-light.png', 'Delta Light'],
-				['/assets/casa/figma/partner-gessi.png', 'Giessegi'],
-			].map(([src, alt]) => (
-				<Image key={alt} src={src} alt={alt} width={210} height={90} sizes="(max-width: 700px) 35vw, 15vw" />
+		<div className={columns === 2 ? editorialStyles.twoColumns : editorialStyles.threeColumns}>
+			{articles.map((article) => (
+				<article key={article.id}>
+					<Link href={`/press/${article.slug}`} className={`${editorialStyles.card} ${styles.cardLink}`}>
+						<Cover article={article} />
+						<h3>
+							{article.title}
+							<Arrow />
+						</h3>
+						<p>
+							<Excerpt text={article.excerpt} />
+						</p>
+					</Link>
+				</article>
 			))}
-		</section>
+		</div>
 	);
 }
 
@@ -65,62 +70,74 @@ export function PressList({
 	categories: PressCategory[];
 	settings: SiteSettings;
 }) {
+	const populated = categories
+		.map((category) => ({
+			...category,
+			entries: articles.filter((article) => article.categories.some((entry) => entry.id === category.id)),
+		}))
+		.filter(({ entries }) => entries.length);
+	const uncategorized = articles.filter(
+		(article) => !article.categories.some((entry) => populated.some((category) => category.id === entry.id)),
+	);
 	return (
-		<div className={siteStyles.site}>
-			<SiteHeader variant="press" />
-			<main className={`${styles.page} ${styles.listPage}`}>
-				<section className={styles.listHero}>
-					<Image
-						src="/assets/casa/press/list-hero.webp"
-						alt="Catalogue Casa di Lusso ouvert"
-						fill
-						preload
-						sizes="100vw"
-					/>
-					<div className={styles.heroCopy}>
-						<h1>Blog &amp; actualités</h1>
-						<p>{introduction}</p>
+		<Shell settings={settings} activePath="/press">
+			<PageIntro title="Blog & actualités" intro={introduction} />
+			<div className={editorialStyles.wrap}>
+				<Media photo="catalogue-cover" alt="Catalogue Casa di Lusso ouvert" wide preload />
+				<nav className={styles.categoryLinks} aria-label="Rubriques du blog">
+					{populated.map(({ slug, title }) => (
+						<a href={`#category-${slug}`} key={slug}>
+							{title}
+						</a>
+					))}
+				</nav>
+			</div>
+			{articles.length === 0 && (
+				<section className={`${editorialStyles.wrap} ${editorialStyles.section}`}>
+					<h2>Nos prochaines actualités</h2>
+					<p>Retrouvez bientôt nos inspirations, conseils et nouveautés.</p>
+				</section>
+			)}
+			{populated.map((category, index) => (
+				<section
+					key={category.id}
+					className={`${editorialStyles.section} ${index % 2 ? editorialStyles.soft : ''}`}
+					aria-labelledby={`category-${category.slug}`}
+				>
+					<div className={editorialStyles.wrap}>
+						<div className={editorialStyles.sectionHead}>
+							<div>
+								<p className={editorialStyles.eyebrow}>Blog & actualités</p>
+								<h2 id={`category-${category.slug}`}>{category.title}</h2>
+							</div>
+						</div>
+						<ArticleCards articles={category.entries} />
 					</div>
 				</section>
-				<div className={styles.categories}>
-					{articles.length === 0 ? (
-						<section className={styles.empty}>
-							<h2>Nos prochaines actualités</h2>
-							<p>Retrouvez bientôt nos inspirations, conseils et nouveautés.</p>
-						</section>
-					) : (
-						categories.map((category) => {
-							const entries = articles.filter((article) => article.categories.some((item) => item.id === category.id));
-							if (!entries.length) return null;
-							return (
-								<section className={styles.category} key={category.id} aria-labelledby={`category-${category.slug}`}>
-									<h2 id={`category-${category.slug}`}>{category.title}</h2>
-									<div className={styles.grid}>
-										{entries.map((article) => (
-											<article key={article.id}>
-												<Link href={`/press/${article.slug}`} className={styles.cardLink}>
-													<Cover article={article} />
-													<h3>{article.title}</h3>
-													<p>
-														<Excerpt text={article.excerpt} />
-													</p>
-												</Link>
-											</article>
-										))}
-									</div>
-								</section>
-							);
-						})
-					)}
-				</div>
-				<PressBrands />
-			</main>
-			<SiteFooter settings={settings} />
-		</div>
+			))}
+			{uncategorized.length > 0 && (
+				<section className={`${editorialStyles.wrap} ${editorialStyles.section}`}>
+					<div className={editorialStyles.sectionHead}>
+						<h2>Actualités</h2>
+					</div>
+					<ArticleCards articles={uncategorized} />
+				</section>
+			)}
+			<CTA />
+		</Shell>
 	);
 }
 
-export function PressDetail({ article, settings }: { article: PressArticleDetail; settings: SiteSettings }) {
+export function PressDetail({
+	article,
+	settings,
+	articles = [],
+}: {
+	article: PressArticleDetail;
+	settings: SiteSettings;
+	articles?: PressArticle[];
+}) {
+	const related = articles.filter(({ slug }) => slug !== article.slug);
 	const intro = article.introduction || article.excerpt;
 	const introLabel = 'Chez Casa di Lusso';
 	const publishedAt = new Date(article.published_at);
@@ -130,65 +147,69 @@ export function PressDetail({ article, settings }: { article: PressArticleDetail
 				publishedAt,
 			);
 	return (
-		<div className={siteStyles.site}>
-			<SiteHeader variant="press" />
-			<main className={`${styles.page} ${styles.detailPage}`}>
-				<article>
-					<header className={styles.detailHero}>
-						<Image
-							src={article.hero_image_url || '/assets/casa/press/detail-hero.webp'}
-							alt=""
-							fill
-							preload
-							sizes="100vw"
-							unoptimized={!!article.hero_image_url && process.env.NODE_ENV === 'development'}
-						/>
-						{article.hero_image_url && <div className={styles.heroShade} />}
-						<div className={styles.detailHeroCopy}>
-							<div className={styles.articleMeta}>
-								<Link href="/press">← Blog &amp; actualités</Link>
-								{publishedLabel && <time dateTime={article.published_at}>{publishedLabel}</time>}
-							</div>
-							<h1>{article.title}</h1>
-							<p>{article.excerpt}</p>
+		<Shell settings={settings} activePath="/press">
+			<article className={styles.detailPage}>
+				<PageIntro
+					title={article.title}
+					fullTitle
+					eyebrow="Blog & actualités"
+					parent={{ href: '/press', title: 'Blog & actualités' }}
+				/>
+				<div className={editorialStyles.wrap}>
+					<Media
+						photo=""
+						src={article.hero_image_url || article.image_url || undefined}
+						alt={article.image_alt || article.title}
+						wide
+						preload
+					/>
+				</div>
+				<div className={`${editorialStyles.wrap} ${styles.articlePanel}`}>
+					<aside className={styles.articleSidebar}>
+						<p className={editorialStyles.eyebrow}>Blog & actualités</p>
+						<nav aria-label="Articles du blog">
+							<Link href="/press">Tous les articles</Link>
+							{related.map((entry) => (
+								<Link key={entry.id} href={`/press/${entry.slug}`}>
+									{entry.title}
+								</Link>
+							))}
+						</nav>
+						{publishedLabel && <time dateTime={article.published_at}>{publishedLabel}</time>}
+					</aside>
+					<div className={styles.articleContent}>
+						<div className={styles.articleIntro}>
+							<h2>{article.content_title || article.title}</h2>
+							<p>
+								{intro.startsWith(introLabel) ? (
+									<>
+										<strong>{introLabel}</strong>
+										{intro.slice(introLabel.length)}
+									</>
+								) : (
+									intro
+								)}
+							</p>
 						</div>
-					</header>
-					<div className={styles.articlePanel}>
-						<div className={styles.articleMedia}>
-							<Cover article={article} sizes="(max-width: 960px) 100vw, (max-width: 1440px) 40vw, 500px" />
-						</div>
-						<div className={styles.articleContent}>
-							<section className={styles.articleIntro}>
-								<h2>{article.content_title || article.title}</h2>
-								<p>
-									{intro.startsWith(introLabel) ? (
-										<>
-											<strong>{introLabel}</strong>
-											{intro.slice(introLabel.length)}
-										</>
-									) : (
-										intro
-									)}
-								</p>
-							</section>
-							<div className={styles.articleBody} dangerouslySetInnerHTML={{ __html: article.body_html }} />
-							<Link href="/press" className={styles.back}>
-								← Tous les articles
-							</Link>
+						<div className={styles.articleBody} dangerouslySetInnerHTML={{ __html: article.body_html }} />
+						<Link href="/press" className={styles.back}>
+							← Tous les articles
+						</Link>
+					</div>
+				</div>
+			</article>
+			<CTA />
+			{related.length > 0 && (
+				<section className={`${editorialStyles.wrap} ${editorialStyles.section}`}>
+					<div className={editorialStyles.sectionHead}>
+						<div>
+							<p className={editorialStyles.eyebrow}>À découvrir</p>
+							<h2>Blog & actualités</h2>
 						</div>
 					</div>
-				</article>
-				<div>
-					<PressBrands />
-					<section className={styles.contact}>
-						<h2>Donnons vie à votre projet d’intérieur</h2>
-						<Link href="/#contact" className={siteStyles.filledButton}>
-							Contactez-nous
-						</Link>
-					</section>
-				</div>
-			</main>
-			<SiteFooter settings={settings} />
-		</div>
+					<ArticleCards articles={related} columns={2} />
+				</section>
+			)}
+		</Shell>
 	);
 }

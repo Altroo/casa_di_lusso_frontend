@@ -16,7 +16,7 @@ describe('ContactForm', () => {
 
 		expect(screen.getByText('Saisissez votre nom complet.')).toBeInTheDocument();
 		expect(screen.getByText('Saisissez une adresse e-mail valide.')).toBeInTheDocument();
-		expect(screen.getByLabelText('Email')).toHaveAttribute('aria-invalid', 'true');
+		expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAttribute('aria-invalid', 'true');
 	});
 
 	it('sends valid form data and confirms success', async () => {
@@ -25,10 +25,10 @@ describe('ContactForm', () => {
 		const user = userEvent.setup();
 		render(<ContactForm />);
 
-		await user.type(screen.getByLabelText('Nom complet'), 'Service IT');
-		await user.type(screen.getByLabelText('Email'), 'service-it@casadilusso.ma');
-		await user.type(screen.getByLabelText('Téléphone'), '+212600000000');
-		await user.type(screen.getByLabelText('Message'), 'Projet de showroom');
+		await user.type(screen.getByRole('textbox', { name: 'Nom complet' }), 'Service IT');
+		await user.type(screen.getByRole('textbox', { name: 'Email' }), 'service-it@casadilusso.ma');
+		await user.type(screen.getByRole('textbox', { name: 'Téléphone' }), '+212600000000');
+		await user.type(screen.getByRole('textbox', { name: 'Message' }), 'Projet de showroom');
 		await user.click(screen.getByRole('button', { name: 'ENVOYER LA DEMANDE' }));
 
 		expect(await screen.findByRole('status')).toHaveTextContent('Votre demande a bien été envoyée.');
