@@ -1,0 +1,20 @@
+import type { Metadata, Viewport } from 'next';
+import type { ReactNode } from 'react';
+import { asset, decodeRoute, studioPaths } from '@/studio/localization';
+import { StudioSite } from '@/studio/site';
+import '@/styles/studio.scss';
+
+export const metadata: Metadata = {
+	metadataBase: new URL(process.env.NEXT_PUBLIC_DOMAIN_URL_PREFIX ?? 'https://casadilusso.ma'),
+	applicationName: 'Casa Di Lusso',
+	title: { default: 'Casa Di Lusso', template: '%s | Casa Di Lusso' },
+	icons: { icon: asset('favicon.svg') },
+};
+export const viewport: Viewport = { themeColor: '#f8f6f1', width: 'device-width', initialScale: 1 };
+
+export default async function StudioLayout({ children, params }: { children: ReactNode; params: Promise<{ segments?: string[] }> }) {
+	const { language, path } = decodeRoute((await params).segments);
+	return <html lang={language} dir={language === 'ar' ? 'rtl' : 'ltr'} data-scroll-behavior="smooth">
+		<body>{!studioPaths.has(path) && <StudioSite path="/404" language={language} />}{children}</body>
+	</html>;
+}

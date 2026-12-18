@@ -1,5 +1,4 @@
 import type { NextConfig } from 'next';
-import webpImageAliases from './src/data/webpImageAliases.json';
 
 const isDevelopment = process.env.NODE_ENV === 'development';
 const backendApi = process.env.NEXT_PUBLIC_BACKEND_API ?? 'http://localhost:8008';
@@ -35,6 +34,7 @@ const nextConfig: NextConfig = {
 	reactStrictMode: true,
 	experimental: {
 		inlineCss: true,
+		globalNotFound: true,
 	},
 	poweredByHeader: false,
 	typedRoutes: true,
@@ -59,9 +59,20 @@ const nextConfig: NextConfig = {
 			{ protocol: 'http', hostname: '127.0.0.1', port: '8008', pathname: '/media/**' },
 		],
 	},
-	async rewrites() {
-		// Preserve image URLs saved in managed content and existing external links.
-		return Object.entries(webpImageAliases).map(([source, destination]) => ({ source, destination }));
+	async redirects() {
+		return [
+			{ source: '/fr/:path*', destination: '/:path*', permanent: true },
+			{ source: '/catalogue', destination: '/catalogues', permanent: true },
+			{ source: '/press', destination: '/blog', permanent: true },
+			{ source: '/press/test-active-surfaces', destination: '/blog/active-surfaces', permanent: true },
+			{ source: '/press/:slug(test-vita-gessi-caffe|test-gessi-haute-culture)', destination: '/blog', permanent: true },
+			{ source: '/press/:slug', destination: '/blog/:slug', permanent: true },
+			{ source: '/portfolio/realisation-:id(0[1-6])', destination: '/portfolio/:id', permanent: true },
+			{ source: '/services/design-interieur-de-luxe', destination: '/services/design-interieur', permanent: true },
+			{ source: '/services/conseil-en-decoration', destination: '/services/conseil-decoration', permanent: true },
+			{ source: '/marques/ariostea', destination: '/marques/iris-ceramica-group', permanent: true },
+			{ source: '/:locale(en|ar|it|de|es)/marques/ariostea', destination: '/:locale/marques/iris-ceramica-group', permanent: true },
+		];
 	},
 	async headers() {
 		return [
