@@ -171,7 +171,7 @@ ${expertise()}
 				'Marques et produits',
 				'Nous commercialisons et distribuons les produits de nos marques partenaires partout au Maroc.',
 			) +
-			`<figure class="brand-wall" data-export="Mur des 13 marques">${img('maisons.webp', 'Le mur des treize marques partenaires au showroom Casa Di Lusso')}</figure>` +
+			`<figure class="brand-wall" data-export="Mur des 13 marques">${img('all-brands-cdl.webp', 'Le mur des treize marques partenaires au showroom Casa Di Lusso')}</figure>` +
 			`<section class="section"><div class="brand-intro"><h2>La richesse<br><em class="accent">des savoir-faire.</em></h2><p class="muted">Notre équipe vous accompagne dans le choix des références et des configurations. Les disponibilités et les conditions de commande sont confirmées selon votre sélection.</p></div>${brandGrid()}</section>${callout()}`
 		);
 	}
