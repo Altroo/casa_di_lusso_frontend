@@ -55,3 +55,6 @@ next-env.d.ts
 # Claude
 .claude/
 .claude/*
+
+# TS Safaa web fonts are provisioned on the site under its embedding license.
+/public/assets/studio-v5/ts-safaa/

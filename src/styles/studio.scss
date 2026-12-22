@@ -17,6 +17,15 @@
   font-weight: 500;
   font-display: swap;
 }
+@each $weight, $name in (300: Light, 400: Regular, 500: Medium, 700: Bold) {
+  @font-face {
+    font-family: "TS Safaa";
+    src: url("/assets/studio-v5/ts-safaa/TSSafaa-#{$name}.otf") format("opentype");
+    font-weight: $weight;
+    font-display: swap;
+  }
+}
+
 :root {
   --paper:#f8f6f1;
   --ink:#272923;
@@ -3850,8 +3859,24 @@ body:has(.visitor[open]) {
   margin: auto auto 22px 22px;
 }
 
+html[data-arabic-font=ts-safaa] {
+  --arabic-font: "TS Safaa", Tahoma, Arial, sans-serif;
+}
+
+html[data-arabic-font=ts-safaa] :is(body, .folio-top, .folio-foot) {
+  font-family: var(--arabic-font);
+}
+
+html[data-arabic-font=ts-safaa] body {
+  font-weight: 400;
+}
+
+html[data-arabic-font=ts-safaa] :is(h1, strong) {
+  font-weight: 700;
+}
+
 html[lang=ar] :is(h1, h2, h3, p, button, a, span, label, input, textarea, select, blockquote, em, summary, small) {
-  font-family: Tahoma, Arial, sans-serif;
+  font-family: var(--arabic-font, Tahoma, Arial, sans-serif);
   letter-spacing: 0;
   line-height: 1.5;
   font-style: normal;
