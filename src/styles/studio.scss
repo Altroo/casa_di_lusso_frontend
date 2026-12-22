@@ -2422,12 +2422,16 @@ html.opening {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  display: grid;
+  display: none;
   place-items: center;
   color: #fff;
   background: #241f1c;
   transition: opacity 0.56s ease;
   isolation: isolate;
+}
+
+#opening[open] {
+  display: grid;
 }
 
 #opening.leaving {
@@ -2857,6 +2861,7 @@ html.opening {
   }
 }
 .signature {
+  position: relative;
   width: min(100vw, clamp(355px, 31vw, 555px));
   aspect-ratio: 1;
   overflow: hidden;
@@ -2869,14 +2874,18 @@ html.opening {
   display: block;
 }
 
-.signature img, .signature.fallback video {
+.signature img, #opening.square-video .signature video {
   object-fit: contain;
   width: 56.25%;
   margin: auto;
 }
 
-.signature [hidden] {
-  display: none;
+#opening:not(.playing) .signature video {
+  opacity: 0;
+}
+
+#opening.playing .signature img {
+  visibility: hidden;
 }
 
 #opening {
@@ -3250,15 +3259,15 @@ html.opening {
   mask-image: radial-gradient(ellipse at center, #000 50%, transparent 70%);
 }
 
-.signature img, .signature.fallback video {
+.signature img, #opening.square-video .signature video {
   mask-image: radial-gradient(ellipse at center, #000 64%, transparent 70%);
 }
 
 .signature img {
   aspect-ratio: 1;
   height: auto;
-  position: relative;
-  top: 21.875%;
+  position: absolute;
+  inset: 0;
 }
 
 .collection button {

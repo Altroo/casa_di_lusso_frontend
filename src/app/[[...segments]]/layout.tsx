@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { asset, decodeRoute, studioPaths } from '@/studio/localization';
+import { Opening } from '@/studio/opening';
 import { StudioSite } from '@/studio/site';
 import '@/styles/studio.scss';
 
@@ -14,7 +15,10 @@ export const viewport: Viewport = { themeColor: '#f8f6f1', width: 'device-width'
 
 export default async function StudioLayout({ children, params }: { children: ReactNode; params: Promise<{ segments?: string[] }> }) {
 	const { language, path } = decodeRoute((await params).segments);
-	return <html lang={language} dir={language === 'ar' ? 'rtl' : 'ltr'} data-scroll-behavior="smooth">
-		<body>{!studioPaths.has(path) && <StudioSite path="/404" language={language} />}{children}</body>
+	return <html lang={language} dir={language === 'ar' ? 'rtl' : 'ltr'} data-scroll-behavior="smooth" suppressHydrationWarning>
+		<body>
+			{studioPaths.has(path) ? <Opening language={language} /> : <StudioSite path="/404" language={language} />}
+			{children}
+		</body>
 	</html>;
 }

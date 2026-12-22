@@ -1,6 +1,5 @@
 import { Suspense } from 'react';
 import { StudioBrowser } from './browser';
-import { Opening } from './opening';
 import { StudioPanel } from './panel';
 import { SearchJump } from './searchJump';
 import { renderStudio } from './renderer';
@@ -27,6 +26,5 @@ export function StudioSite({ path, language }: { path: string; language: Languag
 		<Suspense fallback={null}><SearchJump /></Suspense>
 		<VisitorTools key={path + language} language={language} />
 		<StudioBrowser language={language} path={path} menuContent={renderStudio(view.menu(), language)} />
-		{path === '/' && <Opening language={language} />}
 	</>;
 }
