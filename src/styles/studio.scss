@@ -2620,7 +2620,7 @@ html.opening {
 
 .brand-cell .official {
   position: absolute;
-  right: 18px;
+  inset-inline-end: 18px;
   bottom: 13px;
   padding: 10px 6px;
   font-size: 11px;
@@ -2629,8 +2629,12 @@ html.opening {
 }
 
 .house-main p {
-  padding-right: 54px;
+  padding-inline-end: var(--brand-site-link-space, 54px);
   font-size: 12px;
+}
+
+html[lang=ar] .brands-grid {
+  --brand-site-link-space: 84px;
 }
 
 .brand-cell[data-house]:hover, .brand-cell[data-house]:focus-within {
@@ -2744,7 +2748,7 @@ html.opening {
     padding: 18px;
   }
   .brand-cell .official {
-    right: 12px;
+    inset-inline-end: 12px;
     bottom: 8px;
   }
 }
@@ -2774,7 +2778,8 @@ html.opening {
   .brand-cell .official {
     position: static;
     font-size: 10px;
-    margin: -3px 0 8px 15px;
+    margin-block: -3px 8px;
+    margin-inline: 15px 0;
     padding: 8px 0;
     align-self: start;
   }
@@ -3878,7 +3883,7 @@ html[data-arabic-font=ts-safaa] :is(h1, strong) {
 html[lang=ar] :is(h1, h2, h3, p, button, a, span, label, input, textarea, select, blockquote, em, summary, small) {
   font-family: var(--arabic-font, Tahoma, Arial, sans-serif);
   letter-spacing: 0;
-  line-height: 1.5;
+  line-height: 2;
   font-style: normal;
 }
 
