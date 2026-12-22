@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import { StudioSite } from '@/studio/site';
+import { siteIcons } from '@/studio/siteIcons';
 import '@/styles/studio.scss';
 
 export const metadata: Metadata = {
 	title: 'Page introuvable | Casa Di Lusso',
 	robots: { index: false },
+	...siteIcons,
 };
 
 export default function GlobalNotFound() {

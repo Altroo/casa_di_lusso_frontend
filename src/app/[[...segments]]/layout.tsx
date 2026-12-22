@@ -1,15 +1,16 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import { asset, decodeRoute, studioPaths } from '@/studio/localization';
+import { decodeRoute, studioPaths } from '@/studio/localization';
 import { Opening } from '@/studio/opening';
 import { StudioSite } from '@/studio/site';
+import { siteIcons } from '@/studio/siteIcons';
 import '@/styles/studio.scss';
 
 export const metadata: Metadata = {
 	metadataBase: new URL(process.env.NEXT_PUBLIC_DOMAIN_URL_PREFIX ?? 'https://casadilusso.ma'),
 	applicationName: 'Casa Di Lusso',
 	title: { default: 'Casa Di Lusso', template: '%s | Casa Di Lusso' },
-	icons: { icon: asset('favicon.svg') },
+	...siteIcons,
 };
 export const viewport: Viewport = { themeColor: '#f8f6f1', width: 'device-width', initialScale: 1 };
 
