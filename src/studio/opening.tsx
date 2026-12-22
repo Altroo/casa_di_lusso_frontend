@@ -10,6 +10,8 @@ function startOpening() {
 
 	const storageKey = 'cdl.studio-opening';
 	try {
+		const [navigation] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+		if (navigation?.type === 'reload') localStorage.removeItem(storageKey);
 		if (localStorage.getItem(storageKey) === 'seen') return;
 		dialog.showModal();
 		localStorage.setItem(storageKey, 'seen');
