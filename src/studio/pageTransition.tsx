@@ -1,7 +1,13 @@
 function installPageTransition() {
 	if (new URLSearchParams(location.search).has('capture')) {
-		addEventListener('pageswap', (event) => event.viewTransition?.skipTransition());
-		addEventListener('pagereveal', (event) => event.viewTransition?.skipTransition());
+		const skipTransition = ({ viewTransition }: PageSwapEvent | PageRevealEvent) => {
+			if (!viewTransition) return;
+			// Cancelling a pending transition rejects its ready promise.
+			void viewTransition.ready.catch(() => {});
+			viewTransition.skipTransition();
+		};
+		addEventListener('pageswap', skipTransition);
+		addEventListener('pagereveal', skipTransition);
 		return;
 	}
 
