@@ -8,15 +8,7 @@ function startOpening() {
 	const player = dialog?.querySelector('video');
 	if (!dialog || !player || typeof dialog.showModal !== 'function') return;
 
-	const storageKey = 'cdl.studio-opening';
-	try {
-		if (localStorage.getItem(storageKey) === 'seen') return;
-		dialog.showModal();
-		localStorage.setItem(storageKey, 'seen');
-	} catch {
-		if (dialog.open) dialog.close();
-		return;
-	}
+	dialog.showModal();
 
 	const root = document.documentElement;
 	const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;

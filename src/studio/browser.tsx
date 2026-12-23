@@ -128,7 +128,9 @@ export function StudioBrowser({ language, path, menuContent }: { language: Langu
 				router.push(localizedPath(selector.value, '/404'));
 				return;
 			}
-			router.push(localizedPath(selector.value, path) + location.search + location.hash);
+			const href = localizedPath(selector.value, path) + location.search + location.hash;
+			if (path === '/') location.assign(href);
+			else router.push(href);
 		}, { signal });
 
 		const main = document.querySelector('main');

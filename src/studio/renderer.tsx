@@ -79,8 +79,11 @@ export function renderStudio(markup: string, language: Language, options: Render
 			if (text && 'value' in text) props.value = text.value;
 		}
 		if (tag === 'a' && typeof props.href === 'string' && props.href.startsWith('/')) {
-			return createElement(Link, { ...props, href: localizedPath(language, props.href), prefetch: false },
-				node.childNodes.map((child, i) => render(child, i, keepText)));
+			const href = localizedPath(language, props.href);
+			const children = node.childNodes.map((child, i) => render(child, i, keepText));
+			// Load the home document so the intro runs before the page can paint.
+			if (props.href === '/') return createElement('a', { ...props, href }, children);
+			return createElement(Link, { ...props, href, prefetch: false }, children);
 		}
 
 		const children = node.childNodes.length ? node.childNodes.map((child, i) => render(child, i, keepText)) : undefined;

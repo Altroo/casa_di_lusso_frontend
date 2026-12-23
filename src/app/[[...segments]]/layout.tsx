@@ -31,7 +31,8 @@ export default async function StudioLayout({ children, params }: { children: Rea
 		suppressHydrationWarning
 	>
 		<body>
-			{studioPaths.has(path) ? <Opening language={language} /> : <StudioSite path="/404" language={language} />}
+			{path === '/' && <Opening language={language} />}
+			{!studioPaths.has(path) && <StudioSite path="/404" language={language} />}
 			{children}
 		</body>
 	</html>;
