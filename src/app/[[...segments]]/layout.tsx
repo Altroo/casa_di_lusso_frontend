@@ -4,6 +4,7 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { decodeRoute, studioPaths } from '@/studio/localization';
 import { Opening } from '@/studio/opening';
+import { PageTransition } from '@/studio/pageTransition';
 import { StudioSite } from '@/studio/site';
 import { siteIcons } from '@/studio/siteIcons';
 import '@/styles/studio.scss';
@@ -31,6 +32,7 @@ export default async function StudioLayout({ children, params }: { children: Rea
 		suppressHydrationWarning
 	>
 		<body>
+			{studioPaths.has(path) && <PageTransition />}
 			{path === '/' && <Opening language={language} />}
 			{!studioPaths.has(path) && <StudioSite path="/404" language={language} />}
 			{children}

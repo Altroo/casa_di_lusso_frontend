@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState, type FormEvent, type MouseEvent } from 'react';
 import { brandPath, houses, universes } from './content';
 import { localizedPath, translate, type Language } from './localization';
@@ -132,9 +131,9 @@ export function VisitorTools({ language }: { language: Language }) {
 				}} /></label>
 			<div className="matches" aria-live="polite">
 				{query.trim() ? searching ? <p>{t('Recherche en cours…')}</p> : matches.length ? matches.slice(0, 20).map(({ path, title, summary }) => (
-					<Link key={path} href={localizedPath(language, path) + '?recherche=' + encodeURIComponent(query.trim())} onClick={() => search.current?.close()}><span>{title} ↗</span><small>{summary}</small></Link>
+					<a key={path} href={localizedPath(language, path) + '?recherche=' + encodeURIComponent(query.trim())} onClick={() => search.current?.close()}><span>{title} ↗</span><small>{summary}</small></a>
 				)) : <p>{t('Aucun résultat. Essayez un autre mot.')}</p>
-				: suggestions.map(([path, title]) => <Link key={path} href={localizedPath(language, path)} onClick={() => search.current?.close()}><span>{t(title)} ↗</span></Link>)}
+				: suggestions.map(([path, title]) => <a key={path} href={localizedPath(language, path)} onClick={() => search.current?.close()}><span>{t(title)} ↗</span></a>)}
 			</div>
 		</dialog>
 		<dialog ref={chat} className="visitor chat-panel" aria-label={t('Assistant Casa Di Lusso')} onClick={backdrop}>
@@ -145,7 +144,7 @@ export function VisitorTools({ language }: { language: Language }) {
 				{messages.map(({ text, user, href, label }, i) => <p key={i} className={user ? 'user' : undefined} dir="auto">
 					{text}
 					{href && <><br />{href.startsWith('/') || href.startsWith('#') ?
-						<Link onClick={() => chat.current?.close()} className="text-link" href={href.startsWith('/') ? localizedPath(language, href) : href}>{label} ↗</Link>
+						<a onClick={() => chat.current?.close()} className="text-link" href={href.startsWith('/') ? localizedPath(language, href) : href}>{label} ↗</a>
 						: <a className="text-link" href={href} target="_blank" rel="noopener noreferrer">{label} ↗</a>}</>}
 				</p>)}
 			</div>

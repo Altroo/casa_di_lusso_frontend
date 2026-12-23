@@ -1,5 +1,4 @@
 import { Fragment as ReactFragment, createElement, type CSSProperties, type ReactNode } from 'react';
-import Link from 'next/link';
 import { parseFragment, type DefaultTreeAdapterMap } from 'parse5';
 import { StudioForm, type FormKind } from './studioForm';
 import { localizedPath, translate, type Language } from './localization';
@@ -79,11 +78,7 @@ export function renderStudio(markup: string, language: Language, options: Render
 			if (text && 'value' in text) props.value = text.value;
 		}
 		if (tag === 'a' && typeof props.href === 'string' && props.href.startsWith('/')) {
-			const href = localizedPath(language, props.href);
-			const children = node.childNodes.map((child, i) => render(child, i, keepText));
-			// Load the home document so the intro runs before the page can paint.
-			if (props.href === '/') return createElement('a', { ...props, href }, children);
-			return createElement(Link, { ...props, href, prefetch: false }, children);
+			props.href = localizedPath(language, props.href);
 		}
 
 		const children = node.childNodes.length ? node.childNodes.map((child, i) => render(child, i, keepText)) : undefined;

@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, type ReactNode } from 'react';
-import { useRouter } from 'next/navigation';
 import { installDepth } from './depth';
 import { slides } from './content';
 import { asset, isLanguage, localizedPath, translate, type Language } from './localization';
@@ -86,8 +85,6 @@ function installHero(root: HTMLElement, language: Language, signal: AbortSignal,
 }
 
 export function StudioBrowser({ language, path, menuContent }: { language: Language; path: string; menuContent: ReactNode }) {
-	const router = useRouter();
-
 	useEffect(() => {
 		const header = document.querySelector<HTMLElement>('.site-header');
 		const menu = document.querySelector<HTMLDialogElement>('#menu');
@@ -124,13 +121,8 @@ export function StudioBrowser({ language, path, menuContent }: { language: Langu
 		viewer?.querySelector('button')?.addEventListener('click', () => viewer.close(), { signal });
 		selector?.addEventListener('change', () => {
 			if (!isLanguage(selector.value)) return;
-			if (path === '/404') {
-				router.push(localizedPath(selector.value, '/404'));
-				return;
-			}
-			const href = localizedPath(selector.value, path) + location.search + location.hash;
-			if (path === '/') location.assign(href);
-			else router.push(href);
+			const suffix = path === '/404' ? '' : location.search + location.hash;
+			location.assign(localizedPath(selector.value, path) + suffix);
 		}, { signal });
 
 		const main = document.querySelector('main');
@@ -189,7 +181,7 @@ export function StudioBrowser({ language, path, menuContent }: { language: Langu
 			closeMenu();
 			viewer?.close();
 		};
-	}, [language, path, router]);
+	}, [language, path]);
 
 	return <>
 		<dialog id="menu" aria-label={translate(language, 'Navigation principale')}>{menuContent}</dialog>
