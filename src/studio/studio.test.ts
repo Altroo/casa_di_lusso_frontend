@@ -34,7 +34,7 @@ test('every Studio page has a heading, available local artwork and working inter
 	for (const target of links) expect(studioPaths.has(target)).toBe(true);
 	for (const asset of artwork) expect(existsSync('public' + asset)).toBe(true);
 	expect(artwork.size).toBeGreaterThan(50);
-	expect(readFileSync('public/assets/studio-v5/opening.mp4').length).toBeGreaterThan(0);
+	expect(readFileSync('public/assets/studio-v5/opening-motion.webp').length).toBeGreaterThan(0);
 });
 
 test('search ranks title matches and ignores accents', () => {

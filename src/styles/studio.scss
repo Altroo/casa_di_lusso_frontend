@@ -2881,24 +2881,19 @@ html[lang=ar] .brands-grid {
   overflow: hidden;
 }
 
-.signature :is(img, video) {
+.signature img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.signature img, #opening.square-video .signature video {
   object-fit: contain;
-  width: 56.25%;
+  display: block;
   margin: auto;
 }
 
-#opening:not(.playing) .signature video {
-  opacity: 0;
+.signature .opening-still {
+  width: 56.25%;
 }
 
-#opening.playing .signature img {
+#opening:not(.playing) .opening-motion,
+#opening.playing .opening-still {
   visibility: hidden;
 }
 
@@ -3273,7 +3268,7 @@ html[lang=ar] .brands-grid {
   mask-image: radial-gradient(ellipse at center, #000 50%, transparent 70%);
 }
 
-.signature img, #opening.square-video .signature video {
+.signature .opening-still {
   mask-image: radial-gradient(ellipse at center, #000 64%, transparent 70%);
 }
 
